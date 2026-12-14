@@ -1,0 +1,937 @@
+/* =================================
+   MARTINO BURGERS - DEMOSTRACIÓN WEB
+   Guía de identidad aprobada:
+   rojo #FF403E (marca), rojo #C8282A (textos y botones),
+   crema #F9ECDC (marca), marrón #3A1F1D (texto), Poppins.
+================================= */
+
+:root {
+    --red: #FF403E;          /* Rojo Martino (logo). Solo para elementos decorativos. */
+    --red-strong: #C8282A;   /* Rojo de apoyo: textos, botones y secciones rojas. */
+    --red-dark: #A81F21;     /* Estado hover de los botones. */
+    --cream: #F9ECDC;        /* Crema Martino (logo). */
+    --cream-dark: #F3DFC6;   /* Variante para alternar secciones. */
+    --white: #FFFFFF;
+    --brown: #3A1F1D;        /* Texto principal. */
+    --brown-soft: #6B4A45;   /* Texto secundario. */
+
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(58, 31, 29, 0.10);
+    --font: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+
+/* =================================
+   1. BASE
+================================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: var(--font);
+    color: var(--brown);
+    background: var(--cream);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    color: var(--red-strong);
+    margin: 10px 0 0;
+}
+
+h3 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--red-strong);
+    outline-offset: 3px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.icon-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.icon {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.icon-large {
+    width: 46px;
+    height: 46px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--red-strong);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.eyebrow-light {
+    color: var(--cream);
+}
+
+
+/* =================================
+   2. AVISO DE DEMOSTRACIÓN
+================================= */
+
+.demo-banner {
+    background: var(--brown);
+    color: var(--cream);
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 7px 15px;
+}
+
+
+/* =================================
+   3. NAVEGACIÓN
+================================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 10px 6%;
+    background: var(--cream);
+    border-bottom: 3px solid var(--red-strong);
+}
+
+.brand-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.main-nav a:not(.button) {
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    color: var(--brown);
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.main-nav a:not(.button):hover,
+.main-nav a[aria-current="page"] {
+    color: var(--red-strong);
+    border-color: var(--red-strong);
+}
+
+.nav-toggle {
+    display: none;
+    width: 46px;
+    height: 46px;
+    border: 2px solid var(--red-strong);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+}
+
+.nav-toggle-bar,
+.nav-toggle-bar::before,
+.nav-toggle-bar::after {
+    position: absolute;
+    left: 50%;
+    width: 20px;
+    height: 2px;
+    background: var(--red-strong);
+    transform: translateX(-50%);
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.nav-toggle-bar {
+    top: 50%;
+}
+
+.nav-toggle-bar::before,
+.nav-toggle-bar::after {
+    content: "";
+}
+
+.nav-toggle-bar::before {
+    top: -6px;
+}
+
+.nav-toggle-bar::after {
+    top: 6px;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar {
+    background: transparent;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::before {
+    transform: translate(-50%, 6px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar::after {
+    transform: translate(-50%, -6px) rotate(-45deg);
+}
+
+
+/* =================================
+   4. BOTONES Y ENLACES
+================================= */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px 28px;
+    border: 2px solid var(--red-strong);
+    border-radius: 999px;
+
+    background: var(--red-strong);
+    color: var(--white);
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.button:hover {
+    background: var(--red-dark);
+    border-color: var(--red-dark);
+    transform: translateY(-2px);
+}
+
+.button .icon {
+    width: 20px;
+    height: 20px;
+}
+
+.button-small {
+    padding: 9px 20px;
+    font-size: 14px;
+}
+
+.button-outline {
+    background: transparent;
+    color: var(--red-strong);
+}
+
+.button-outline:hover {
+    background: var(--red-strong);
+    color: var(--white);
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--red-strong);
+    font-weight: 700;
+    text-underline-offset: 4px;
+}
+
+
+/* =================================
+   5. ESPACIOS PROVISIONALES
+================================= */
+
+.placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    border: 2px dashed var(--red);
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            rgba(255, 64, 62, 0.05) 0 12px,
+            transparent 12px 24px
+        ),
+        var(--cream);
+    color: var(--red-strong);
+    text-align: center;
+}
+
+.placeholder strong {
+    font-size: 15px;
+}
+
+.placeholder span {
+    font-size: 13px;
+    color: var(--brown-soft);
+}
+
+.pending-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1.5px dashed var(--red-strong);
+    border-radius: 999px;
+    color: var(--red-strong);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pending-text {
+    max-width: 620px;
+    margin: 20px auto 0;
+    padding: 22px;
+    border: 2px dashed var(--red);
+    border-radius: var(--radius);
+    color: var(--brown-soft);
+}
+
+.pending-text .pending-tag {
+    display: table;
+    margin: 0 auto 10px;
+}
+
+
+/* =================================
+   6. PORTADA
+================================= */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 50px;
+
+    padding: 70px 6% 80px;
+}
+
+.hero-content {
+    animation: appear 0.7s ease both;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 64px);
+    color: var(--red-strong);
+    margin: 14px 0 18px;
+}
+
+.hero-text {
+    font-size: 18px;
+    color: var(--brown-soft);
+    max-width: 520px;
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-visual {
+    position: relative;
+}
+
+.placeholder-hero {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+/* El logo se muestra a su tamaño original (150 px) o menor, sin ampliarlo. */
+.hero-badge {
+    position: absolute;
+    right: 4%;
+    bottom: -10px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    box-shadow: var(--shadow);
+    animation: appear 0.7s 0.2s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   7. SECCIONES
+================================= */
+
+.section {
+    padding: 85px 6%;
+    text-align: center;
+}
+
+.section-red {
+    background: var(--red-strong);
+    color: var(--cream);
+}
+
+.section-red h2 {
+    color: var(--cream);
+}
+
+.section-cream-dark {
+    background: var(--cream-dark);
+}
+
+.icon-circle {
+    display: grid;
+    place-items: center;
+
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 18px;
+
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--red);
+    box-shadow: 0 0 0 4px var(--white);
+}
+
+.icon-circle .icon {
+    width: 40px;
+    height: 40px;
+}
+
+.icon-circle-cream {
+    box-shadow: 0 0 0 4px var(--white), var(--shadow);
+}
+
+/* Cómo pedir */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1000px;
+    margin: 50px auto 0;
+}
+
+.feature p {
+    margin-top: 8px;
+}
+
+/* Nosotros */
+
+.about-badge {
+    display: flex;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: var(--red-strong);
+}
+
+.about-badge .icon-circle {
+    margin-bottom: 10px;
+}
+
+/* Ubicación */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 50px;
+}
+
+.contact-card {
+    padding: 30px 20px;
+    border-radius: var(--radius);
+    background: var(--cream);
+    box-shadow: var(--shadow);
+}
+
+.contact-card h3 {
+    color: var(--red-strong);
+    margin-bottom: 8px;
+}
+
+.small-note {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--brown-soft);
+}
+
+
+/* =================================
+   8. PÁGINA DEL MENÚ
+================================= */
+
+.page-hero {
+    padding: 75px 6%;
+    text-align: center;
+    background: var(--red-strong);
+    color: var(--cream);
+}
+
+.page-hero h1 {
+    font-size: clamp(34px, 5vw, 54px);
+    margin: 12px 0;
+}
+
+.notice {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    max-width: 760px;
+    margin: 0 auto 35px;
+    padding: 18px 22px;
+
+    border: 2px dashed var(--red);
+    border-radius: var(--radius);
+    color: var(--brown);
+    text-align: left;
+}
+
+.notice .icon {
+    color: var(--red);
+    width: 36px;
+    height: 36px;
+}
+
+.menu-tools {
+    max-width: 560px;
+    margin: 0 auto 40px;
+}
+
+.menu-tools input {
+    width: 100%;
+    padding: 15px 22px;
+
+    border: 2px solid var(--cream-dark);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--brown);
+
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.menu-tools input:focus {
+    border-color: var(--red-strong);
+}
+
+.menu-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.filter-chip {
+    padding: 8px 18px;
+    border: 2px solid var(--red-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--red-strong);
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-chip[aria-pressed="true"] {
+    background: var(--red-strong);
+    color: var(--white);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    text-align: left;
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow);
+
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.menu-card[hidden] {
+    display: none;
+}
+
+.menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(58, 31, 29, 0.16);
+}
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.menu-card .placeholder {
+    border-width: 0 0 2px;
+}
+
+.menu-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    flex-grow: 1;
+    padding: 20px 22px 24px;
+}
+
+.menu-card-text {
+    color: var(--brown-soft);
+    font-size: 15px;
+    flex-grow: 1;
+}
+
+.menu-card-price {
+    color: var(--red-strong);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.no-results {
+    margin-top: 30px;
+    color: var(--brown-soft);
+}
+
+
+/* =================================
+   9. VENTANA DE DETALLES
+================================= */
+
+.product-dialog {
+    width: min(560px, 92%);
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+
+    border: none;
+    border-radius: 24px;
+    background: var(--cream);
+    color: var(--brown);
+    overflow-y: auto;
+}
+
+.product-dialog::backdrop {
+    background: rgba(58, 31, 29, 0.7);
+}
+
+.dialog-close {
+    position: sticky;
+    top: 14px;
+    float: right;
+    margin: 14px 14px 0 0;
+    z-index: 2;
+
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+
+    background: var(--red-strong);
+    color: var(--white);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.product-detail {
+    clear: both;
+    margin-top: -54px;
+    padding-bottom: 30px;
+}
+
+.product-detail > *:not(.product-image) {
+    margin-left: 30px;
+    margin-right: 30px;
+}
+
+.product-image-large {
+    aspect-ratio: 16 / 9;
+    border-width: 0 0 2px;
+}
+
+.product-detail .pending-tag {
+    margin-top: 22px;
+}
+
+.product-detail h2 {
+    margin-top: 14px;
+    font-size: 30px;
+}
+
+.product-description {
+    margin-top: 10px;
+    color: var(--brown-soft);
+}
+
+.product-price {
+    margin-top: 16px;
+    color: var(--red-strong);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.product-source {
+    margin: 6px 0 22px;
+    font-size: 13px;
+    color: var(--brown-soft);
+}
+
+
+/* =================================
+   10. PIE DE PÁGINA Y WHATSAPP FLOTANTE
+================================= */
+
+.footer {
+    padding: 45px 6% 90px;
+    background: var(--brown);
+    color: var(--cream);
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer-logo {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+}
+
+.footer-disclaimer {
+    max-width: 560px;
+    margin: 14px auto 0;
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.whatsapp-float {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 90;
+
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+    background: var(--red-strong);
+    color: var(--white);
+    box-shadow: 0 0 0 4px var(--cream), 0 10px 25px rgba(58, 31, 29, 0.3);
+    transition: transform 0.2s;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.07);
+}
+
+
+/* =================================
+   11. TABLETAS
+================================= */
+
+@media (max-width: 960px) {
+
+    .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =================================
+   12. CELULARES
+================================= */
+
+@media (max-width: 760px) {
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        display: none;
+        flex-direction: column;
+        gap: 18px;
+
+        padding: 25px 6% 30px;
+        background: var(--cream);
+        border-bottom: 3px solid var(--red-strong);
+    }
+
+    .main-nav.is-open {
+        display: flex;
+    }
+
+    .brand-logo {
+        width: 54px;
+        height: 54px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 45px 6% 60px;
+        text-align: center;
+    }
+
+    .hero-text {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .placeholder-hero {
+        max-width: 320px;
+    }
+
+    .hero-badge {
+        width: 110px;
+        height: 110px;
+        right: 8%;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .features,
+    .contact-grid,
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notice {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .product-detail > *:not(.product-image) {
+        margin-left: 22px;
+        margin-right: 22px;
+    }
+
+}
+
+
+/* =================================
+   13. MOVIMIENTO REDUCIDO
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+}
