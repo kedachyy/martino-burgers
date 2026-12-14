@@ -8,7 +8,7 @@ Estado: diseño técnico inicial. No activar en producción ni recopilar datos r
 - Al llegar a 8 sellos, la cuenta queda con una recompensa disponible.
 - El personal del restaurante valida la compra escaneando el QR del socio.
 - El QR identifica la cuenta; escanearlo no suma automáticamente un sello.
-- La recompensa concreta sigue pendiente de confirmación de Martino.
+- La recompensa concreta queda expresamente pendiente de definición y aprobación por Martino; no mostrar ni prometer un premio específico.
 
 ## Recorridos
 
