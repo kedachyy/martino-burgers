@@ -4,7 +4,8 @@ Estado: diseño técnico inicial. No activar en producción ni recopilar datos r
 
 ## Decisiones confirmadas para el prototipo
 - Programa de sellos por compra.
-- Una compra elegible = 1 sello.
+- Una persona que consuma un producto elegible puede recibir 1 sello por compra, incluso si comparte una cuenta con otras personas (opción B elegida para el diseño; pendiente de aprobación de Martino).
+- Una misma cuenta pagada puede asociarse a varios socios participantes; cada socio debe escanear su QR y recibir como máximo un sello por esa misma compra.
 - Al llegar a 8 sellos, la cuenta queda con una recompensa disponible.
 - El personal del restaurante valida la compra escaneando el QR del socio.
 - El QR identifica la cuenta; escanearlo no suma automáticamente un sello.
@@ -25,8 +26,8 @@ Estado: diseño técnico inicial. No activar en producción ni recopilar datos r
 1. Entra a un panel privado mediante cuenta individual.
 2. Escanea el QR del socio con la cámara del dispositivo.
 3. El servidor valida la sesión del empleado, el token QR, el estado del socio y las reglas vigentes.
-4. El panel muestra la cuenta identificada y solicita confirmar que la compra elegible ocurrió.
-5. Tras confirmar, el servidor registra un evento de sello y recalcula el progreso.
+4. El panel solicita una referencia de compra compartida por todos los participantes de esa cuenta (si no hay integración con caja, se genera una referencia interna controlada por el servidor) y confirma que la compra elegible ocurrió.
+5. El panel permite registrar a cada participante de la misma cuenta, escaneando el QR individual de cada uno. El servidor registra como máximo un sello por socio y referencia de compra, y recalcula el progreso.
 6. Al completar 8 sellos, marca una recompensa como disponible y actualiza la tarjeta.
 7. Al entregar la recompensa, el empleado registra el canje; el servidor evita un segundo canje de la misma recompensa.
 
@@ -38,9 +39,10 @@ Estado: diseño técnico inicial. No activar en producción ni recopilar datos r
 
 ## Reglas de negocio que deben aprobarse
 - Qué productos/canales y valores mínimos califican como compra.
-- Si una orden con varios productos genera un sello o más de uno.
-- Si una compra cancelada, devuelta o reembolsada revierte el sello.
-- Si existe límite de un sello por cliente por día/orden.
+- Qué productos o consumo mínimo hacen elegible a cada participante.
+- Confirmación de Martino de la regla de un sello por persona consumidora aunque comparta cuenta.
+- Si una compra cancelada, devuelta o reembolsada revierte los sellos de todos los participantes.
+- Confirmar el límite de un sello por socio y por referencia de compra.
 - Vigencia de sellos y recompensas.
 - Recompensa exacta por 8 sellos, exclusiones y disponibilidad.
 - Si el cliente puede acumular otra ronda después de obtener la recompensa.
@@ -73,7 +75,8 @@ Estado: diseño técnico inicial. No activar en producción ni recopilar datos r
 - id vinculado a Auth, display_name, role (staff/manager/admin), active.
 
 ### stamp_events
-- id, account_id, event_type (earn/reversal), quantity, order_reference (opcional y no sensible), operator_id, reason, idempotency_key, created_at.
+- id, account_id, event_type (earn/reversal), quantity, order_reference (referencia interna compartida por todos los participantes de una misma cuenta), operator_id, reason, idempotency_key, created_at.
+- Índice único compuesto para eventos earn sobre (account_id, order_reference), de modo que la misma compra pueda dar un sello a distintas cuentas de socios, pero nunca dos sellos al mismo socio por esa compra.
 - Eventos inmutables; una reversión referencia el evento original.
 
 ### rewards
@@ -113,6 +116,7 @@ Estado: diseño técnico inicial. No activar en producción ni recopilar datos r
 - Un QR inválido, revocado o ajeno no permite registrar un sello.
 - Un empleado no autenticado o desactivado no puede registrar compras.
 - Repetir la misma petición no duplica el sello.
+- Una referencia de compra puede asociarse a varios socios distintos, pero no puede generar dos sellos para la misma cuenta de fidelización.
 - El octavo sello habilita una sola recompensa.
 - Un canje no puede repetirse y queda auditado.
 - El cliente solo ve su propia tarjeta.
